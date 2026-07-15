@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model DeveloperCredential {
+  id             String   @id @default(cuid())
+  platform       String   @unique
+  clientId       String
+  clientSecret   String
+  organizationId String?
+  baseUrl        String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Connection {
+  id              String           @id @default(cuid())
+  platform        String
+  externalId      String
+  displayName     String
+  accessToken     String
+  refreshToken    String?
+  tokenExpiresAt  DateTime?
+  scopes          String?
+  status          String           @default("connected")
+  lastSyncAt      DateTime?
+  lastError       String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  contents        Content[]
+  snapshots       MetricSnapshot[]
+  syncRuns        SyncRun[]
+  rawPayloads     RawApiPayload[]
+
+  @@unique([platform, externalId])
+}
+
+model Content {
+  id             String           @id @default(cuid())
+  connectionId   String
+  externalId     String
+  type           String
+  title          String?
+  description    String?
+  permalink      String?
+  thumbnailUrl   String?
+  publishedAt    DateTime
+  rawJson        String?
+  connection     Connection       @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  snapshots      MetricSnapshot[]
+
+  @@unique([connectionId, externalId])
+}
+
+model MetricSnapshot {
+  id              String      @id @default(cuid())
+  connectionId    String
+  contentId       String?
+  contentKey      String      @default("account")
+  sourceMetric    String
+  canonicalMetric String?
+  value           Float
+  unit             String      @default("count")
+  recordedAt       DateTime
+  fetchedAt        DateTime    @default(now())
+  connection       Connection  @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  content          Content?    @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@unique([connectionId, contentKey, sourceMetric, recordedAt])
+  @@index([canonicalMetric, recordedAt])
+}
+
+model RawApiPayload {
+  id           String     @id @default(cuid())
+  connectionId String
+  endpoint     String
+  payload      String
+  fetchedAt    DateTime   @default(now())
+  connection   Connection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+}
+
+model SyncRun {
+  id           String     @id @default(cuid())
+  connectionId String
+  status       String
+  startedAt    DateTime   @default(now())
+  finishedAt   DateTime?
+  imported     Int        @default(0)
+  message      String?
+  connection   Connection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+}

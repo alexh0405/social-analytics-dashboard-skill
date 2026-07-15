@@ -1,0 +1,4 @@
+interface:
+  display_name: "Social Analytics Dashboard"
+  short_description: "Lokales Analytics-Dashboard für vier Plattformen"
+  default_prompt: "Use $build-social-analytics-dashboard to create and configure my local social analytics dashboard."
