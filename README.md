@@ -17,11 +17,20 @@ Ein Dashboard-Projekt erzeugen:
 ```bash
 python3 skill/scripts/install.py --target dashboard --destination ./social-dashboard
 cd social-dashboard
+npm install
 npm run setup
 npm run dev
 ```
 
 Danach [http://127.0.0.1:3000/setup](http://127.0.0.1:3000/setup) oeffnen, Developer-App-Daten lokal eintragen und die angezeigten Callback-URLs in Meta, TikTok, LinkedIn und Google hinterlegen.
+
+Eine vollstaendige Anleitung fuer Personen ohne API-Vorkenntnisse steht in [Gefuehrte Installation](skill/references/installation-guide.md). Sie beschreibt Codex-/Claude-Installation, Dashboard-Start, jede Developer-App, Scopes, Callback-URLs, Reviews, Fehlerhilfe und sichtbare Checkpoints.
+
+Nach der Skill-Installation diesen Starttext an Codex oder Claude Code senden:
+
+```text
+Nutze den Skill build-social-analytics-dashboard und fuehre mich Schritt fuer Schritt durch Installation, Developer-Apps und API-Verbindungen. Warte nach jedem Checkpoint auf meine Bestaetigung. Frage niemals nach Secrets im Chat.
+```
 
 ## Voraussetzungen
 

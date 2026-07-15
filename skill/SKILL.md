@@ -7,15 +7,25 @@ description: Erstellt, installiert, konfiguriert und wartet ein lokales Social-A
 
 Ein lokales Single-User-Dashboard aus dem gebuendelten Template erzeugen. Keine Secrets im Chat, in Logs oder in Git speichern.
 
-## Workflow
+## Gefuehrter Pflicht-Workflow
 
-1. Zielordner und Installationsart bestimmen.
-2. `python3 scripts/install.py --target dashboard --destination <ordner>` ausfuehren.
-3. Im erzeugten Projekt `npm run setup` und danach `npm run dev` ausfuehren.
-4. `http://127.0.0.1:3000/setup` oeffnen und Developer-App-Daten lokal eintragen.
-5. Callback-URLs aus der Setup-Seite in den jeweiligen Developer-Portalen hinterlegen.
-6. Accounts per OAuth verbinden und jede Verbindung einzeln synchronisieren.
-7. `npm run check` ausfuehren, bevor das Projekt uebergeben oder aktualisiert wird.
+Vor jeder Erstinstallation `references/installation-guide.md` vollstaendig lesen. Die Person anschliessend **Schritt fuer Schritt** fuehren:
+
+1. Immer nur den naechsten Abschnitt erklaeren.
+2. Am Ende jedes Checkpoints die dort angegebene sichtbare Kontrolle verlangen.
+3. Erst nach Bestaetigung mit dem naechsten Checkpoint fortfahren.
+4. Bei einem Fehler im selben Checkpoint bleiben und die Fehlerhilfe der Anleitung nutzen.
+5. Plattformen einzeln in der Reihenfolge YouTube, Instagram, TikTok, LinkedIn einrichten, sofern die Person keine andere Reihenfolge wuenscht.
+
+Nie Client Secrets, Access Tokens, Passwoerter oder Autorisierungscodes im Chat anfordern. Die Person traegt Secrets ausschliesslich selbst in `http://127.0.0.1:3000/setup` ein. Auch Screenshots muessen Secret-Felder verdecken.
+
+Die Installation ist erst abgeschlossen, wenn:
+
+- das Dashboard unter `127.0.0.1:3000` erreichbar ist,
+- mindestens eine Plattform `App gespeichert` und eine verbundene Verbindung zeigt,
+- `Jetzt syncen` ohne Fehler abgeschlossen wurde,
+- echte Daten statt des Demo-Badges erscheinen,
+- `npm run check` erfolgreich war.
 
 ## Installationsziele
 
@@ -28,7 +38,7 @@ Bei einer Skill-Installation den aktuellen Skill-Ordner kopieren. Bei `dashboard
 
 ## Plattformen
 
-Vor der Einrichtung die passende Sektion in `references/platform-setup.md` lesen. Fuer Metrikdefinitionen und bekannte Grenzen `references/metric-mapping.md` lesen.
+Fuer den vollstaendigen Dialog `references/installation-guide.md` verwenden. Vor einer Plattform-Einrichtung zusaetzlich die passende Sektion in `references/platform-setup.md` lesen. Fuer Metrikdefinitionen und bekannte Grenzen `references/metric-mapping.md` lesen.
 
 - Instagram nur fuer Business-/Creator-Accounts anbinden.
 - TikTok Display API fuer eigene Profil- und Video-Kennzahlen verwenden.
